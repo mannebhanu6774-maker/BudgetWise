@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BudgetWise - Smart Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+  <div>
+    <h1>BudgetWise</h1>
+    <p>Track your spending and control your money.</p>
+  </div>
+
+  <button id="themeToggle" class="theme-toggle">🌙 Dark Mode</button>
+  </header>
+
+    <section class="summary-grid">
+      <div class="card income-card">
+        <h3>Total Income</h3>
+        <p id="totalIncome">₹0</p>
+      </div>
+
+      <div class="card expense-card">
+        <h3>Total Expense</h3>
+        <p id="totalExpense">₹0</p>
+      </div>
+
+      <div class="card balance-card">
+        <h3>Balance</h3>
+        <p id="balance">₹0</p>
+      </div>
+    </section>
+
+    <section class="main-grid">
+      <div class="left-panel">
+        <div class="card">
+          <h2 id="formHeading">Add Transaction</h2>
+          <form id="transactionForm">
+            <div class="form-group">
+              <label for="title">Title</label>
+              <input type="text" id="title" placeholder="Enter title" required />
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount</label>
+              <input type="number" id="amount" placeholder="Enter amount" min="1" required />
+            </div>
+
+            <div class="form-group">
+              <label for="category">Category</label>
+              <select id="category" required>
+                <option value="">Select category</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Salary">Salary</option>
+                <option value="Health">Health</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type" required>
+                <option value="">Select type</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn" id="submitBtn">Add Transaction</button>
+              <button type="button" class="btn secondary-btn hidden" id="cancelEditBtn">Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="section-top">
+            <h2>Transaction History</h2>
+          </div>
+
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="searchInput">Search</label>
+              <input type="text" id="searchInput" placeholder="Search by title" />
+            </div>
+
+            <div class="form-group">
+              <label for="filterType">Filter by Type</label>
+              <select id="filterType">
+                <option value="all">All</option>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="filterCategory">Filter by Category</label>
+              <select id="filterCategory">
+                <option value="all">All</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Salary">Salary</option>
+                <option value="Health">Health</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="transactionList" class="transaction-list">
+            <p class="empty-state">No transactions added yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div class="card chart-card">
+          <h2>Category Spending</h2>
+          <canvas id="expenseChart"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
